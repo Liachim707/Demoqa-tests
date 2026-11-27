@@ -15,6 +15,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <selenide.version>7.18.1</selenide.version>
         <junit.version>5.12.2</junit.version>
+        <junit.platform.version>1.12.2</junit.platform.version>
         <prometheus.version>0.16.0</prometheus.version>
     </properties>
 
@@ -34,7 +35,7 @@
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-launcher</artifactId>
-            <version>${junit.version}</version>
+            <version>${junit.platform.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
