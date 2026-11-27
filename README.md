@@ -1,4 +1,4 @@
-# DemoQA UI-тесты и мониторинг
+# Demoqa-tests
 
 ## Описание проекта
 
@@ -9,32 +9,6 @@
 - **FormsTest** — открывает раздел Forms и проверяет, что пункт Practice Form отображается на странице.
 
 Тесты можно запускать локально в установленном браузере или удалённо в Chrome через Selenoid. Результаты последнего запуска передаются в Prometheus через Pushgateway и отображаются на дашборде Grafana.
-
-## Используемые технологии
-
-- Java 17
-- Maven
-- Selenide
-- JUnit 5
-- Selenoid и Selenoid UI
-- Docker Compose
-- Prometheus и Prometheus Pushgateway
-- Grafana
-
-## Требования
-
-Для запуска необходимы:
-- JDK 17;
-- Maven 3.8 или новее;
-- Docker Desktop с поддержкой Docker Compose;
-- доступ в интернет для загрузки Docker-образов и открытия DemoQA.
-
-Проверьте установку:
-```bash
-java -version
-mvn -version
-docker compose version
-```
 
 ## Локальный запуск тестов
 
@@ -105,40 +79,3 @@ docker compose down
 ```bash
 docker compose down -v
 ```
-
-## Структура проекта
-
-```text
-.
-├── docker-compose.yml
-├── grafana/
-│   ├── dashboards/
-│   │   └── demoqa-tests.json
-│   └── provisioning/
-│       ├── dashboards/
-│       │   └── dashboards.yml
-│       └── datasources/
-│           └── prometheus.yml
-├── prometheus/
-│   └── prometheus.yml
-├── selenoid/
-│   └── browsers.json
-├── src/
-│   └── test/
-│       ├── java/
-│       │   └── tests/
-│       │       ├── ElementsTest.java
-│       │       ├── FormsTest.java
-│       │       └── PrometheusTestExecutionListener.java
-│       └── resources/
-│           └── META-INF/
-│               └── services/
-│                   └── org.junit.platform.launcher.TestExecutionListener
-└── pom.xml
-```
-
-## Скриншоты и видеодемонстрация
-
-Скриншоты фактического запуска тестов, Selenoid UI и дашборда Grafana следует сделать после локального запуска инфраструктуры. Добавьте их в репозиторий (например, в папку `screenshots/`) и при необходимости вставьте ссылки в этот раздел.
-
-Видеодемонстрацию выполнения тестов и просмотра метрик необходимо записать на компьютере, где запущены Docker Desktop и браузер.
