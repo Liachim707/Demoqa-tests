@@ -21,7 +21,6 @@ public class PrometheusTestExecutionListener implements TestExecutionListener {
     private final AtomicInteger failed = new AtomicInteger();
     private final AtomicInteger skipped = new AtomicInteger();
 
-    private Instant startedAt;
     private long startedAtMillis;
 
     @Override
@@ -29,7 +28,6 @@ public class PrometheusTestExecutionListener implements TestExecutionListener {
         passed.set(0);
         failed.set(0);
         skipped.set(0);
-        startedAt = Instant.now();
         startedAtMillis = System.currentTimeMillis();
     }
 
